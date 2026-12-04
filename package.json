@@ -1,0 +1,78 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "hdmi-guard",
+  "title": "HDMI Guard",
+  "description": "Turn your Mac's HDMI output off and on, and keep it off until you enable it again.",
+  "icon": "icon.png",
+  "author": "hunor",
+  "categories": [
+    "System"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "disable-hdmi",
+      "title": "Disable HDMI",
+      "subtitle": "HDMI Guard",
+      "description": "Turn off HDMI displays and keep them off, even after replugging.",
+      "icon": "disable.png",
+      "mode": "no-view"
+    },
+    {
+      "name": "enable-hdmi",
+      "title": "Enable HDMI",
+      "subtitle": "HDMI Guard",
+      "description": "Turn HDMI displays back on.",
+      "icon": "enable.png",
+      "mode": "no-view"
+    },
+    {
+      "name": "hdmi-status",
+      "title": "HDMI Status",
+      "subtitle": "HDMI Guard",
+      "description": "Show whether HDMI is enabled and which displays are connected.",
+      "icon": "status.png",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "target",
+      "title": "What to Disable",
+      "description": "Which displays Disable HDMI turns off.",
+      "type": "dropdown",
+      "required": false,
+      "default": "hdmi",
+      "data": [
+        {
+          "title": "HDMI displays (built-in port + adapters)",
+          "value": "hdmi"
+        },
+        {
+          "title": "All external displays",
+          "value": "all"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.10",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "build:native": "cd native && for a in arm64 x86_64; do swiftc -O -target $a-apple-macos13 hdmictl.swift -o /tmp/hdmictl-$a; done && lipo -create /tmp/hdmictl-arm64 /tmp/hdmictl-x86_64 -output ../assets/hdmictl"
+  }
+}
